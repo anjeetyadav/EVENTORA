@@ -1,5 +1,9 @@
+import { Suspense } from "react";
 import Link from "next/link";
+import { connection } from "next/server";
+import AuthNavigation from "@/components/auth-navigation";
 import { featuredVendors } from "@/data/vendors";
+import { createClient } from "@/lib/supabase/server";
 import { getVendorSlug } from "@/lib/vendor-slug";
 
 type IconName =
@@ -152,31 +156,83 @@ function Icon({
   }
 }
 
-const categories: {
-  title: string;
-  icon: IconName;
-  tone: string;
+type HomepageCategory = {
+  name: string;
   slug: string;
-}[] = [
-  { title: "Wedding Venues", icon: "venue", tone: "rose", slug: "venues" },
-  { title: "Catering", icon: "cutlery", tone: "sage", slug: "catering" },
-  { title: "Decoration", icon: "decor", tone: "gold", slug: "decoration" },
-  { title: "Photography", icon: "camera", tone: "blue", slug: "photography" },
-  {
-    title: "Event Planners",
-    icon: "planner",
-    tone: "lilac",
-    slug: "event-planners",
-  },
-  { title: "Hotels & Resorts", icon: "hotel", tone: "peach", slug: "venues" },
-  {
-    title: "Entertainment",
-    icon: "music",
-    tone: "plum",
-    slug: "entertainment",
-  },
-  { title: "Cakes & Desserts", icon: "cake", tone: "mint", slug: "cakes" },
-];
+};
+
+const categoryStyles: Record<string, { icon: IconName; tone: string }> = {
+  venues: { icon: "venue", tone: "rose" },
+  catering: { icon: "cutlery", tone: "sage" },
+  decoration: { icon: "decor", tone: "gold" },
+  photography: { icon: "camera", tone: "blue" },
+  "event-planners": { icon: "planner", tone: "lilac" },
+  entertainment: { icon: "music", tone: "plum" },
+  cakes: { icon: "cake", tone: "mint" },
+};
+
+const fallbackCategoryStyle: { icon: IconName; tone: string } = {
+  icon: "sparkle",
+  tone: "peach",
+};
+
+async function HomepageCategoryCards() {
+  let categories: HomepageCategory[] | null = null;
+
+  await connection();
+  try {
+    const supabase = await createClient();
+    const { data, error } = await supabase
+      .from("categories")
+      .select("name, slug")
+      .eq("is_active", true)
+      .order("name");
+
+    if (error) {
+      console.error("Failed to fetch homepage categories from Supabase.", error);
+    } else {
+      categories = data ?? [];
+    }
+  } catch (error) {
+    console.error("Failed to fetch homepage categories from Supabase.", error);
+  }
+
+  if (categories === null) {
+    return (
+      <p role="alert" className="col-span-full text-sm text-[var(--muted)]">
+        Categories are temporarily unavailable. Please try again later.
+      </p>
+    );
+  }
+
+  if (categories.length === 0) {
+    return (
+      <p role="status" className="col-span-full text-sm text-[var(--muted)]">
+        No categories are available right now.
+      </p>
+    );
+  }
+
+  return categories.map(({ name, slug }) => {
+    const style = categoryStyles[slug] ?? fallbackCategoryStyle;
+
+    return (
+      <CategoryCard
+        key={slug}
+        title={name}
+        slug={slug}
+        icon={style.icon}
+        tone={style.tone}
+      />
+    );
+  });
+}
+
+const categoryLoadingFallback = (
+  <p role="status" className="col-span-full text-sm text-[var(--muted)]">
+    Loading categories...
+  </p>
+);
 
 const steps: { number: string; title: string; description: string }[] = [
   {
@@ -391,26 +447,23 @@ export default function HomePage() {
             <a className="focus-ring shrink-0 rounded-sm transition-colors hover:text-[var(--terracotta)]" href="#list-your-business">
               List your business
             </a>
-            <a
-              className="focus-ring shrink-0 rounded-sm transition-colors hover:text-[var(--terracotta)] sm:hidden"
-              href="#account-access"
-            >
-              Sign in
-            </a>
           </nav>
           <div className="ml-auto flex items-center gap-3 sm:gap-5 lg:ml-0">
-            <a
-              className="focus-ring hidden rounded-sm text-xs font-medium text-[#61564f] transition-colors hover:text-[var(--terracotta)] sm:inline-flex"
-              href="#account-access"
+            <Suspense
+              fallback={
+                <div
+                  aria-label="Loading account navigation"
+                  className="flex items-center gap-3 sm:gap-5"
+                  role="status"
+                >
+                  <span className="sr-only">Loading account navigation</span>
+                  <span className="h-4 w-12 animate-pulse rounded bg-[#e9e3da]" />
+                  <span className="h-10 w-20 animate-pulse rounded-full bg-[#e9e3da]" />
+                </div>
+              }
             >
-              Sign in
-            </a>
-            <a
-              className="focus-ring inline-flex min-h-10 items-center justify-center rounded-full bg-[var(--terracotta)] px-4 text-xs font-medium text-white transition-colors hover:bg-[#843c2b] sm:px-5"
-              href="#list-your-business"
-            >
-              Get started <span aria-hidden="true" className="ml-2">↗</span>
-            </a>
+              <AuthNavigation />
+            </Suspense>
           </div>
         </div>
       </header>
@@ -631,9 +684,9 @@ export default function HomePage() {
             </a>
           </div>
           <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:grid-cols-4 sm:gap-4 lg:grid-cols-8">
-            {categories.map((category) => (
-              <CategoryCard key={category.title} {...category} />
-            ))}
+            <Suspense fallback={categoryLoadingFallback}>
+              <HomepageCategoryCards />
+            </Suspense>
           </div>
         </section>
 
@@ -830,7 +883,8 @@ export default function HomePage() {
             <h2 className="text-xs font-semibold text-white">Your EVENTORA</h2>
             <ul className="mt-4 space-y-3 text-xs text-white/60">
               <li><a className="focus-ring rounded-sm hover:text-white" href="#about">About us</a></li>
-              <li><a className="focus-ring rounded-sm hover:text-white" href="#account-access">Customer sign in</a></li>
+              <li><Link className="focus-ring rounded-sm hover:text-white" href="/login">Customer sign in</Link></li>
+              <li><Link className="focus-ring rounded-sm hover:text-white" href="/signup">Create an account</Link></li>
               <li><a className="focus-ring rounded-sm hover:text-white" href="#account-access">Help & support</a></li>
             </ul>
           </div>
@@ -843,7 +897,7 @@ export default function HomePage() {
         </div>
         <div className="sr-only">
           <p id="account-access">
-            Customer accounts, sign in and help are not available yet.
+            Sign in and account creation are available from the page navigation.
           </p>
           <p id="vendor-interest">
             Vendor registration is not available yet. Business listings are
