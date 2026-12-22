@@ -16,6 +16,9 @@ export const metadata: Metadata = {
   title: "MOMENTA | Discover. Compare. Celebrate.",
   description:
     "Discover, compare and plan your next celebration with MOMENTA, India's event discovery marketplace.",
+  verification: {
+    google: "wNxECJsUhGPNKJ3nikhjogxDY8x_3BFXywCE5sEd-dk",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
