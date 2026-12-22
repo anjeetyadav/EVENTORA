@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { assignedImage } from "@/data/image-assignments";
 import VendorEnquiryForm from "@/components/vendor-enquiry-form";
 import type { VendorProfile } from "@/data/vendors";
 
@@ -81,7 +82,13 @@ function IncludedList({ items }: { items: string[] }) {
   );
 }
 
-function SimilarVendorCard({ vendor }: { vendor: VendorProfile }) {
+function SimilarVendorCard({
+  vendor,
+  image,
+}: {
+  vendor: VendorProfile;
+  image: string;
+}) {
   return (
     <Link
       className="focus-ring group overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--paper)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_14px_32px_rgba(61,43,34,0.09)]"
@@ -89,7 +96,7 @@ function SimilarVendorCard({ vendor }: { vendor: VendorProfile }) {
     >
       <DemoPhoto
         className="aspect-[1.7] transition-transform duration-500 group-hover:scale-[1.02]"
-        image={vendor.image}
+        image={image}
         imageAlt={vendor.imageAlt}
       />
       <div className="p-4">
@@ -99,9 +106,7 @@ function SimilarVendorCard({ vendor }: { vendor: VendorProfile }) {
         <h3 className="mt-2 text-sm font-semibold text-[var(--ink)]">
           {vendor.name}
         </h3>
-        <p className="mt-1 text-[11px] text-[var(--muted)]">
-          {vendor.location} · ★ {vendor.rating.toFixed(1)}
-        </p>
+        <p className="mt-1 text-[11px] text-[var(--muted)]">{vendor.location}</p>
       </div>
     </Link>
   );
@@ -121,7 +126,7 @@ export default function VendorDetailPage({
       <header className="border-b border-[var(--line)] bg-[var(--background)]">
         <div className="mx-auto flex max-w-[1320px] items-center justify-between gap-5 px-5 py-4 sm:px-8 lg:px-12 lg:py-5">
           <Link
-            aria-label="EVENTORA home"
+            aria-label="MOMENTA home"
             className="focus-ring inline-flex items-center gap-2.5 rounded-sm text-[var(--ink)]"
             href="/"
           >
@@ -130,10 +135,10 @@ export default function VendorDetailPage({
             </span>
             <span className="leading-none">
               <span className="block text-[15px] font-semibold tracking-[0.18em]">
-                EVENTORA
+                MOMENTA
               </span>
               <span className="mt-1.5 block text-[9px] tracking-[0.17em] text-[var(--muted)]">
-                DISCOVER. COMPARE. CELEBRATE.
+                MAKE YOUR MOMENTS UNFORGETTABLE.
               </span>
             </span>
           </Link>
@@ -217,13 +222,6 @@ export default function VendorDetailPage({
                     <span aria-hidden="true">⌖</span>
                     {vendor.location}, India
                   </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <span aria-hidden="true" className="text-[#b47b39]">★</span>
-                    <strong className="text-[var(--ink)]">
-                      {vendor.rating.toFixed(1)}
-                    </strong>
-                    <span>demo rating</span>
-                  </span>
                   {vendor.guestCapacity ? (
                     <span className="inline-flex items-center gap-1.5">
                       <span aria-hidden="true">♧</span>
@@ -243,8 +241,7 @@ export default function VendorDetailPage({
                   {vendor.about}
                 </p>
                 <p className="mt-3 text-[10px] leading-5 text-[var(--muted)]">
-                  This description is fictional and provided for product
-                  demonstration only.
+                  Illustrative listing for website preview. Not available for actual booking.
                 </p>
               </section>
 
@@ -270,7 +267,7 @@ export default function VendorDetailPage({
                 </div>
               </section>
 
-              <section aria-labelledby="packages-title">
+              <section aria-labelledby="packages-title" id="packages">
                 <SectionHeading
                   eyebrow="OPTIONS TO EXPLORE"
                   id="packages-title"
@@ -356,12 +353,6 @@ export default function VendorDetailPage({
                       {vendor.category}
                     </dd>
                   </div>
-                  <div className="flex justify-between gap-4">
-                    <dt className="text-[var(--muted)]">Demo rating</dt>
-                    <dd className="font-medium text-[var(--ink)]">
-                      ★ {vendor.rating.toFixed(1)}
-                    </dd>
-                  </div>
                   {vendor.guestCapacity ? (
                     <div className="flex justify-between gap-4">
                       <dt className="text-[var(--muted)]">Capacity</dt>
@@ -378,7 +369,7 @@ export default function VendorDetailPage({
                   Request a Quote <span aria-hidden="true" className="ml-2">→</span>
                 </a>
                 <p className="mt-3 text-center text-[10px] leading-5 text-[var(--muted)]">
-                  No booking or payment takes place on EVENTORA.
+                  No booking or payment takes place on MOMENTA.
                 </p>
               </div>
             </aside>
@@ -393,8 +384,9 @@ export default function VendorDetailPage({
                 description={`A few more fictional ${vendor.category.toLowerCase()} listings to explore.`}
               />
               <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {similarVendors.map((similarVendor) => (
+                {similarVendors.map((similarVendor, index) => (
                   <SimilarVendorCard
+                    image={assignedImage("vendors", "related", vendor.slug, `${index + 1}`)}
                     key={similarVendor.slug}
                     vendor={similarVendor}
                   />
@@ -413,7 +405,7 @@ export default function VendorDetailPage({
 
           <p className="mx-auto mt-8 max-w-3xl text-center text-[10px] leading-5 text-[var(--muted)]">
             All vendor details on this page—including images, packages,
-            services, amenities, prices, ratings and policies—are fictional
+            services, amenities, prices and policies—are fictional
             demo content. The quote form does not send or store information.
           </p>
         </div>

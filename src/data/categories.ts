@@ -1,3 +1,5 @@
+import { assignedImage } from "@/data/image-assignments";
+
 export type CategorySlug =
   | "venues"
   | "catering"
@@ -12,7 +14,6 @@ export type DemoListing = {
   name: string;
   location: string;
   price: number;
-  rating: number;
   guestCapacity?: number;
   image: string;
   imageAlt: string;
@@ -28,16 +29,13 @@ export type Category = {
   listings: DemoListing[];
 };
 
-const image = (id: string) =>
-  `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1000&q=85`;
-
 export const categories: Category[] = [
   {
     slug: "venues",
-    name: "Wedding Venues",
+    name: "Venues",
     shortName: "Venues",
     description:
-      "Find a setting that feels like you, from garden celebrations to intimate city spaces.",
+      "Explore event spaces for celebrations and gatherings, from gardens to intimate city venues.",
     pricingModel: "per event",
     hasGuestCapacity: true,
     listings: [
@@ -46,9 +44,8 @@ export const categories: Category[] = [
         name: "The Banyan House",
         location: "Bengaluru",
         price: 95000,
-        rating: 4.9,
         guestCapacity: 300,
-        image: image("photo-1519167758481-83f550bb49b3"),
+        image: assignedImage("services", "listing-cards", "venues", "1"),
         imageAlt: "An elegant event venue decorated for a celebration",
       },
       {
@@ -56,9 +53,8 @@ export const categories: Category[] = [
         name: "Garden of Amara",
         location: "Bengaluru",
         price: 145000,
-        rating: 4.8,
         guestCapacity: 500,
-        image: image("photo-1519741497674-611481863552"),
+        image: assignedImage("services", "listing-cards", "venues", "2"),
         imageAlt: "A warmly lit outdoor wedding celebration",
       },
       {
@@ -66,9 +62,8 @@ export const categories: Category[] = [
         name: "The Ivory Courtyard",
         location: "Jaipur",
         price: 185000,
-        rating: 5.0,
         guestCapacity: 250,
-        image: image("photo-1515934751635-c81c6bc9a2d8"),
+        image: assignedImage("services", "listing-cards", "venues", "3"),
         imageAlt: "A romantic courtyard set up for a wedding",
       },
       {
@@ -76,9 +71,8 @@ export const categories: Category[] = [
         name: "Lakeview House",
         location: "Hyderabad",
         price: 125000,
-        rating: 4.7,
         guestCapacity: 150,
-        image: image("photo-1464366400600-7168b8af9bc3"),
+        image: assignedImage("services", "listing-cards", "venues", "4"),
         imageAlt: "A refined event table with flowers and candles",
       },
     ],
@@ -97,9 +91,8 @@ export const categories: Category[] = [
         name: "Saffron & Sage Kitchen",
         location: "Bengaluru",
         price: 950,
-        rating: 4.8,
         guestCapacity: 500,
-        image: image("photo-1555244162-803834f70033"),
+        image: assignedImage("services", "listing-cards", "catering", "1"),
         imageAlt: "A beautifully presented meal for a celebration",
       },
       {
@@ -107,9 +100,8 @@ export const categories: Category[] = [
         name: "The Gathered Table",
         location: "Mumbai",
         price: 1250,
-        rating: 4.9,
         guestCapacity: 350,
-        image: image("photo-1520857014576-2c4f4c972b57"),
+        image: assignedImage("services", "listing-cards", "catering", "2"),
         imageAlt: "An elegant table laid for a special occasion",
       },
       {
@@ -117,9 +109,8 @@ export const categories: Category[] = [
         name: "Cardamom & Co.",
         location: "Hyderabad",
         price: 780,
-        rating: 4.7,
         guestCapacity: 200,
-        image: image("photo-1515003197210-e0cd7184f8b5"),
+        image: assignedImage("services", "listing-cards", "catering", "3"),
         imageAlt: "A colorful selection of freshly prepared dishes",
       },
     ],
@@ -138,8 +129,7 @@ export const categories: Category[] = [
         name: "House of Gulmohar",
         location: "Bengaluru",
         price: 85000,
-        rating: 5.0,
-        image: image("photo-1511285560929-80b456fea0bc"),
+        image: assignedImage("services", "listing-cards", "decoration", "1"),
         imageAlt: "A floral celebration table with candles and delicate decor",
       },
       {
@@ -147,8 +137,7 @@ export const categories: Category[] = [
         name: "Petal & Pine Studio",
         location: "Mumbai",
         price: 48000,
-        rating: 4.8,
-        image: image("photo-1478146896981-b80fe463b330"),
+        image: assignedImage("services", "listing-cards", "decoration", "2"),
         imageAlt: "Soft floral arrangements at an intimate event",
       },
       {
@@ -156,8 +145,7 @@ export const categories: Category[] = [
         name: "Mogra House",
         location: "Jaipur",
         price: 82000,
-        rating: 4.9,
-        image: image("photo-1464366400600-7168b8af9bc3"),
+        image: assignedImage("services", "listing-cards", "decoration", "3"),
         imageAlt: "An intimate tablescape arranged with flowers",
       },
     ],
@@ -176,17 +164,15 @@ export const categories: Category[] = [
         name: "Still & Story Studio",
         location: "Bengaluru",
         price: 58000,
-        rating: 4.9,
-        image: image("photo-1532712938310-34cb3982ef74"),
-        imageAlt: "Guests celebrating together beneath warm evening lights",
+        image: assignedImage("services", "listing-cards", "photography", "1"),
+        imageAlt: "A couple sharing a joyful moment at a wedding",
       },
       {
         id: "photography-2",
         name: "The Candid Chapter",
         location: "Delhi",
         price: 72000,
-        rating: 5.0,
-        image: image("photo-1519741497674-611481863552"),
+        image: assignedImage("services", "listing-cards", "photography", "2"),
         imageAlt: "A couple sharing a joyful moment at an outdoor wedding",
       },
       {
@@ -194,8 +180,7 @@ export const categories: Category[] = [
         name: "Lightwell Stories",
         location: "Hyderabad",
         price: 45000,
-        rating: 4.7,
-        image: image("photo-1511285560929-80b456fea0bc"),
+        image: assignedImage("services", "listing-cards", "photography", "3"),
         imageAlt: "A beautifully styled wedding table captured in soft light",
       },
     ],
@@ -214,9 +199,8 @@ export const categories: Category[] = [
         name: "Gather & Grace",
         location: "Bengaluru",
         price: 110000,
-        rating: 4.9,
         guestCapacity: 400,
-        image: image("photo-1519225421980-715cb0215aed"),
+        image: assignedImage("services", "listing-cards", "event-planners", "1"),
         imageAlt: "An elegant wedding reception arranged by an event team",
       },
       {
@@ -224,9 +208,8 @@ export const categories: Category[] = [
         name: "The Good Day Company",
         location: "Mumbai",
         price: 85000,
-        rating: 4.8,
         guestCapacity: 250,
-        image: image("photo-1519741497674-611481863552"),
+        image: assignedImage("services", "listing-cards", "event-planners", "2"),
         imageAlt: "A garden wedding set up for an intimate celebration",
       },
       {
@@ -234,9 +217,8 @@ export const categories: Category[] = [
         name: "Olive & Occasion",
         location: "Delhi",
         price: 145000,
-        rating: 5.0,
         guestCapacity: 600,
-        image: image("photo-1519167758481-83f550bb49b3"),
+        image: assignedImage("services", "listing-cards", "event-planners", "3"),
         imageAlt: "A spacious venue styled for a formal celebration",
       },
     ],
@@ -255,9 +237,8 @@ export const categories: Category[] = [
         name: "The Weekend Set",
         location: "Bengaluru",
         price: 35000,
-        rating: 4.8,
         guestCapacity: 300,
-        image: image("photo-1501386761578-eac5c94b800a"),
+        image: assignedImage("services", "listing-cards", "entertainment", "1"),
         imageAlt: "A live band performing at a joyful evening event",
       },
       {
@@ -265,9 +246,8 @@ export const categories: Category[] = [
         name: "Mosaic Music Collective",
         location: "Mumbai",
         price: 52000,
-        rating: 5.0,
         guestCapacity: 500,
-        image: image("photo-1506157786151-b8491531f063"),
+        image: assignedImage("services", "listing-cards", "entertainment", "2"),
         imageAlt: "A crowd enjoying live music at a celebration",
       },
       {
@@ -275,9 +255,8 @@ export const categories: Category[] = [
         name: "Raga & Rhythm",
         location: "Jaipur",
         price: 28000,
-        rating: 4.7,
         guestCapacity: 180,
-        image: image("photo-1516280440614-37939bbacd81"),
+        image: assignedImage("services", "listing-cards", "entertainment", "3"),
         imageAlt: "A vocalist performing on stage at an event",
       },
     ],
@@ -296,8 +275,7 @@ export const categories: Category[] = [
         name: "Butter & Bloom",
         location: "Bengaluru",
         price: 4500,
-        rating: 4.9,
-        image: image("photo-1578985545062-69928b1d9587"),
+        image: assignedImage("services", "listing-cards", "cakes", "1"),
         imageAlt: "A decorated celebration cake with delicate floral details",
       },
       {
@@ -305,8 +283,7 @@ export const categories: Category[] = [
         name: "Sugar Fig Studio",
         location: "Mumbai",
         price: 6200,
-        rating: 5.0,
-        image: image("photo-1535254973040-607b474cb50d"),
+        image: assignedImage("services", "listing-cards", "cakes", "2"),
         imageAlt: "An elegant cake finished with fresh flowers",
       },
       {
@@ -314,8 +291,7 @@ export const categories: Category[] = [
         name: "The Little Whisk",
         location: "Hyderabad",
         price: 3800,
-        rating: 4.7,
-        image: image("photo-1558301211-0d8c8ddee6ec"),
+        image: assignedImage("services", "listing-cards", "cakes", "3"),
         imageAlt: "A selection of handcrafted desserts for an event",
       },
     ],

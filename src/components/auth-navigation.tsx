@@ -13,17 +13,23 @@ export default async function AuthNavigation() {
     const { data, error } = await supabase.auth.getUser();
 
     if (error && error.name !== "AuthSessionMissingError") {
-      console.error("EVENTORA could not read the homepage auth session.", error);
+      console.error("MOMENTA could not read the homepage auth session.", error);
     } else {
       user = data.user;
     }
   } catch (error) {
-    console.error("EVENTORA could not read the homepage auth session.", error);
+    console.error("MOMENTA could not read the homepage auth session.", error);
   }
 
   if (!user) {
     return (
       <div className="flex items-center gap-3 sm:gap-5">
+        <Link
+          className="focus-ring hidden rounded-sm text-xs font-medium text-[#61564f] transition-colors hover:text-[var(--terracotta)] sm:inline-flex"
+          href="/vendor/apply"
+        >
+          Become a vendor
+        </Link>
         <Link
           className="focus-ring rounded-sm text-xs font-medium text-[#61564f] transition-colors hover:text-[var(--terracotta)]"
           href="/login"

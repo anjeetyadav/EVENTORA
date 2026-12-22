@@ -62,7 +62,7 @@ function PasswordField({
 function Brand() {
   return (
     <Link
-      aria-label="EVENTORA home"
+      aria-label="MOMENTA home"
       className="inline-flex items-center gap-2.5 rounded-sm text-white focus-ring"
       href="/"
     >
@@ -82,7 +82,7 @@ function Brand() {
       </span>
       <span className="leading-none">
         <span className="block text-[15px] font-semibold tracking-[0.18em]">
-          EVENTORA
+          MOMENTA
         </span>
         <span className="mt-1.5 block text-[9px] tracking-[0.17em] text-white/55">
           DISCOVER. COMPARE. CELEBRATE.
@@ -134,7 +134,7 @@ export default function AuthForm({
               {isSignup ? "CREATE YOUR ACCOUNT" : "WELCOME BACK"}
             </p>
             <h2 className="serif mt-3 text-4xl text-[var(--ink)]">
-              {isSignup ? "Join EVENTORA." : "Good to see you."}
+              {isSignup ? "Join MOMENTA." : "Good to see you."}
             </h2>
             <p className="mt-3 text-sm leading-6 text-[var(--muted)]">
               {isSignup
@@ -240,7 +240,7 @@ export default function AuthForm({
             </form>
 
             <p className="mt-6 text-center text-xs leading-6 text-[var(--muted)]">
-              {isSignup ? "Already have an account?" : "New to EVENTORA?"}{" "}
+              {isSignup ? "Already have an account?" : "New to MOMENTA?"}{" "}
               <Link
                 className="focus-ring rounded-sm font-semibold text-[var(--terracotta)] hover:text-[#723927]"
                 href={isSignup ? "/login" : "/signup"}

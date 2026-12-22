@@ -1,4 +1,5 @@
 import { categories, type CategorySlug, type DemoListing } from "@/data/categories";
+import { assignedImage } from "@/data/image-assignments";
 import { getVendorSlug } from "@/lib/vendor-slug";
 
 export { getVendorSlug } from "@/lib/vendor-slug";
@@ -26,7 +27,6 @@ export type FeaturedVendor = {
   location: string;
   price: number;
   priceLabel: string;
-  rating: number;
   image: string;
   imageAlt: string;
   pricingModel: string;
@@ -47,7 +47,6 @@ export type VendorProfile = {
   location: string;
   price: number;
   pricingModel: string;
-  rating: number;
   guestCapacity?: number;
   image: string;
   imageAlt: string;
@@ -68,9 +67,8 @@ export const featuredVendors: FeaturedVendor[] = [
     location: "Jaipur, Rajasthan",
     price: 120000,
     priceLabel: "₹1,20,000",
-    rating: 4.9,
     image:
-      "https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=900&q=85",
+      "/images/featured/marigold-courtyard.jpg",
     imageAlt: "An elegant outdoor wedding venue with warm evening lights",
     pricingModel: "per event",
   },
@@ -81,9 +79,8 @@ export const featuredVendors: FeaturedVendor[] = [
     location: "Mumbai, Maharashtra",
     price: 1450,
     priceLabel: "₹1,450 / plate",
-    rating: 4.8,
     image:
-      "https://images.unsplash.com/photo-1520857014576-2c4f4c972b57?auto=format&fit=crop&w=900&q=85",
+      "/images/featured/saffron-sage.jpg",
     imageAlt: "A beautifully arranged dinner table ready for a celebration",
     pricingModel: "per plate",
   },
@@ -94,9 +91,8 @@ export const featuredVendors: FeaturedVendor[] = [
     location: "Bengaluru, Karnataka",
     price: 85000,
     priceLabel: "₹85,000",
-    rating: 5.0,
     image:
-      "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=900&q=85",
+      "/images/featured/gulmohar.jpg",
     imageAlt: "A floral wedding table with candles and delicate decor",
     pricingModel: "per event",
   },
@@ -107,9 +103,8 @@ export const featuredVendors: FeaturedVendor[] = [
     location: "Delhi, NCR",
     price: 65000,
     priceLabel: "₹65,000",
-    rating: 4.9,
     image:
-      "https://images.unsplash.com/photo-1532712938310-34cb3982ef74?auto=format&fit=crop&w=900&q=85",
+      "/images/featured/still-story.jpg",
     imageAlt: "A lively evening celebration under strings of lights",
     pricingModel: "per event",
   },
@@ -341,33 +336,33 @@ function createProfile(seed: VendorSeed): VendorProfile {
   }
 
   const details = categoryDetails[seed.categorySlug];
-  const gallery = [
-    { image: seed.image, imageAlt: seed.imageAlt },
+  const slug = getVendorSlug(seed.name, seed.location);
+  const galleryAlts = [
+    seed.imageAlt,
     ...category.listings
       .filter((listing) => listing.id !== seed.id)
-      .map((listing) => ({ image: listing.image, imageAlt: listing.imageAlt })),
+      .map((listing) => listing.imageAlt),
     ...featuredVendors
       .filter((vendor) => vendor.categorySlug === seed.categorySlug)
-      .map((vendor) => ({ image: vendor.image, imageAlt: vendor.imageAlt })),
-  ].filter(
-    (item, index, items) =>
-      items.findIndex((galleryItem) => galleryItem.image === item.image) ===
-      index,
-  );
+      .map((vendor) => vendor.imageAlt),
+  ];
+  const gallery = galleryAlts.slice(0, 4).map((imageAlt, index) => ({
+    image: assignedImage("vendors", "profiles", slug, "gallery", `${index + 1}`),
+    imageAlt,
+  }));
 
   return {
-    slug: getVendorSlug(seed.name, seed.location),
+    slug,
     name: seed.name,
     category: category.shortName,
     categorySlug: seed.categorySlug,
     location: seed.location,
     price: seed.price,
     pricingModel: seed.pricingModel,
-    rating: seed.rating,
     guestCapacity: seed.guestCapacity,
-    image: seed.image,
+    image: assignedImage("vendors", "profiles", slug, "card"),
     imageAlt: seed.imageAlt,
-    gallery: gallery.slice(0, 4),
+    gallery,
     about: `${seed.name} is a fictional demo listing. ${details.about}`,
     services: details.services,
     amenities: details.amenities,
@@ -400,7 +395,6 @@ const featuredVendorProfiles = featuredVendors.map((vendor, index) =>
     name: vendor.name,
     location: vendor.location,
     price: vendor.price,
-    rating: vendor.rating,
     image: vendor.image,
     imageAlt: vendor.imageAlt,
     categorySlug: vendor.categorySlug,

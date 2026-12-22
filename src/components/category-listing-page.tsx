@@ -1,11 +1,13 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import type { Category, DemoListing } from "@/data/categories";
+import { assignedImage } from "@/data/image-assignments";
 import { getVendorSlug } from "@/lib/vendor-slug";
 
-type SortOption = "recommended" | "price-low" | "price-high" | "rating";
+type SortOption = "recommended" | "price-low" | "price-high";
 
 const locations = [
   "Bengaluru",
@@ -19,7 +21,6 @@ const sortOptions: { value: SortOption; label: string }[] = [
   { value: "recommended", label: "Recommended" },
   { value: "price-low", label: "Price: Low to High" },
   { value: "price-high", label: "Price: High to Low" },
-  { value: "rating", label: "Highest Rated" },
 ];
 
 const currency = new Intl.NumberFormat("en-IN", {
@@ -29,7 +30,7 @@ const currency = new Intl.NumberFormat("en-IN", {
 function Brand() {
   return (
     <Link
-      aria-label="EVENTORA home"
+      aria-label="MOMENTA home"
       className="focus-ring inline-flex items-center gap-2.5 rounded-sm text-[var(--ink)]"
       href="/"
     >
@@ -49,10 +50,10 @@ function Brand() {
       </span>
       <span className="leading-none">
         <span className="block text-[15px] font-semibold tracking-[0.18em]">
-          EVENTORA
+          MOMENTA
         </span>
         <span className="mt-1.5 block text-[9px] tracking-[0.17em] text-[var(--muted)]">
-          DISCOVER. COMPARE. CELEBRATE.
+          MAKE YOUR MOMENTS UNFORGETTABLE.
         </span>
       </span>
     </Link>
@@ -89,14 +90,14 @@ function FilterPanel({
   idPrefix,
   location,
   setLocation,
+  date,
+  setDate,
   minPrice,
   setMinPrice,
   maxPrice,
   setMaxPrice,
   capacity,
   setCapacity,
-  rating,
-  setRating,
   sort,
   setSort,
   clearFilters,
@@ -105,14 +106,14 @@ function FilterPanel({
   idPrefix: string;
   location: string;
   setLocation: (value: string) => void;
+  date: string;
+  setDate: (value: string) => void;
   minPrice: string;
   setMinPrice: (value: string) => void;
   maxPrice: string;
   setMaxPrice: (value: string) => void;
   capacity: string;
   setCapacity: (value: string) => void;
-  rating: string;
-  setRating: (value: string) => void;
   sort: SortOption;
   setSort: (value: SortOption) => void;
   clearFilters: () => void;
@@ -141,6 +142,19 @@ function FilterPanel({
             </option>
           ))}
       </SelectField>
+
+      <label className="block text-xs font-medium text-[var(--ink)]">
+        Event date
+        <input
+          className="focus-ring mt-2 min-h-10 w-full rounded-lg border border-[var(--line)] bg-white px-3 text-xs font-normal text-[#61564f]"
+          onChange={(event) => setDate(event.target.value)}
+          type="date"
+          value={date}
+        />
+        <span className="mt-1 block text-[10px] leading-4 text-[var(--muted)]">
+          Demo listings do not show date availability.
+        </span>
+      </label>
 
       <fieldset>
         <legend className="text-xs font-medium text-[var(--ink)]">
@@ -194,13 +208,6 @@ function FilterPanel({
         </SelectField>
       ) : null}
 
-      <SelectField label="Rating" onChange={setRating} value={rating}>
-        <option value="0">Any rating</option>
-        <option value="4">4.0 and above</option>
-        <option value="4.5">4.5 and above</option>
-        <option value="4.8">4.8 and above</option>
-      </SelectField>
-
       <SelectField
         label="Sort by"
         onChange={(value) => setSort(value as SortOption)}
@@ -219,9 +226,11 @@ function FilterPanel({
 function ListingCard({
   listing,
   categoryName,
+  categoryDescription,
 }: {
   listing: DemoListing;
   categoryName: string;
+  categoryDescription: string;
 }) {
   return (
     <article className="group overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--paper)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(61,43,34,0.1)]">
@@ -236,16 +245,6 @@ function ListingCard({
         <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1.5 text-[9px] font-semibold tracking-[0.12em] text-[var(--ink)]">
           DEMO LISTING
         </span>
-        <span className="absolute bottom-4 right-4 inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1.5 text-xs font-semibold text-[var(--ink)]">
-          <svg
-            aria-hidden="true"
-            className="size-3.5 fill-[#c28b4d] text-[#c28b4d]"
-            viewBox="0 0 24 24"
-          >
-            <path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z" />
-          </svg>
-          {listing.rating.toFixed(1)}
-        </span>
       </div>
       <div className="p-4 sm:p-5">
         <p className="text-[9px] font-semibold tracking-[0.16em] text-[var(--terracotta)]">
@@ -254,6 +253,9 @@ function ListingCard({
         <h3 className="mt-2 text-base font-medium tracking-[-0.025em] text-[var(--ink)]">
           {listing.name}
         </h3>
+        <p className="mt-2 line-clamp-2 min-h-10 text-xs leading-5 text-[var(--muted)]">
+          {categoryDescription}
+        </p>
         <p className="mt-2 flex items-center gap-1.5 text-xs text-[var(--muted)]">
           <svg
             aria-hidden="true"
@@ -302,11 +304,11 @@ export default function CategoryListingPage({
 }: {
   category: Category;
 }) {
-  const [location, setLocation] = useState("Bengaluru");
+  const [location, setLocation] = useState("all");
+  const [date, setDate] = useState("");
   const [minPrice, setMinPrice] = useState("");
   const [maxPrice, setMaxPrice] = useState("");
   const [capacity, setCapacity] = useState("");
-  const [rating, setRating] = useState("0");
   const [sort, setSort] = useState<SortOption>("recommended");
   const [filtersOpen, setFiltersOpen] = useState(false);
 
@@ -314,8 +316,6 @@ export default function CategoryListingPage({
     const min = minPrice === "" ? undefined : Number(minPrice);
     const max = maxPrice === "" ? undefined : Number(maxPrice);
     const minimumCapacity = capacity === "" ? undefined : Number(capacity);
-    const minimumRating = Number(rating);
-
     const results = category.listings.filter((listing) => {
       return (
         (location === "all" || listing.location === location) &&
@@ -323,8 +323,7 @@ export default function CategoryListingPage({
         (max === undefined || listing.price <= max) &&
         (minimumCapacity === undefined ||
           (listing.guestCapacity !== undefined &&
-            listing.guestCapacity >= minimumCapacity)) &&
-        listing.rating >= minimumRating
+            listing.guestCapacity >= minimumCapacity))
       );
     });
 
@@ -333,19 +332,17 @@ export default function CategoryListingPage({
         return results.sort((a, b) => a.price - b.price);
       case "price-high":
         return results.sort((a, b) => b.price - a.price);
-      case "rating":
-        return results.sort((a, b) => b.rating - a.rating || a.price - b.price);
       default:
         return results;
     }
-  }, [capacity, category.listings, location, maxPrice, minPrice, rating, sort]);
+  }, [capacity, category.listings, location, maxPrice, minPrice, sort]);
 
   function clearFilters() {
-    setLocation("Bengaluru");
+    setLocation("all");
+    setDate("");
     setMinPrice("");
     setMaxPrice("");
     setCapacity("");
-    setRating("0");
     setSort("recommended");
   }
 
@@ -353,14 +350,14 @@ export default function CategoryListingPage({
     category,
     location,
     setLocation,
+    date,
+    setDate,
     minPrice,
     setMinPrice,
     maxPrice,
     setMaxPrice,
     capacity,
     setCapacity,
-    rating,
-    setRating,
     sort,
     setSort,
     clearFilters,
@@ -374,9 +371,9 @@ export default function CategoryListingPage({
           <nav aria-label="Main navigation" className="flex items-center gap-5">
             <Link
               className="focus-ring hidden rounded-sm text-xs text-[#61564f] transition-colors hover:text-[var(--terracotta)] sm:inline-flex"
-              href="/#categories"
+              href="/categories"
             >
-              Browse categories
+              Browse vendor services
             </Link>
             <Link
                 aria-label="Back to homepage"
@@ -400,9 +397,9 @@ export default function CategoryListingPage({
               <span aria-hidden="true" className="mx-2">/</span>
               <Link
                 className="focus-ring rounded-sm hover:text-[var(--terracotta)]"
-                href="/#categories"
+                href="/categories"
               >
-                Categories
+                Vendor services
               </Link>
               <span aria-hidden="true" className="mx-2">/</span>
               <span aria-current="page" className="text-[var(--ink)]">
@@ -410,7 +407,7 @@ export default function CategoryListingPage({
               </span>
             </nav>
 
-            <div className="mt-6 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,1fr)_220px_260px] lg:items-end">
               <div className="max-w-2xl">
                 <p className="text-[10px] font-semibold tracking-[0.2em] text-[var(--terracotta)] uppercase">
                   EXPLORE {category.shortName.toUpperCase()}
@@ -420,6 +417,9 @@ export default function CategoryListingPage({
                 </h1>
                 <p className="mt-4 max-w-xl text-sm leading-7 text-[var(--muted)]">
                   {category.description}
+                </p>
+                <p className="mt-3 text-xs leading-5 text-[#6e584d]">
+                  Illustrative listing for website preview. Not available for actual booking.
                 </p>
               </div>
               <label className="block w-full max-w-[260px] text-[10px] font-semibold tracking-[0.12em] text-[#766b64] uppercase">
@@ -446,6 +446,15 @@ export default function CategoryListingPage({
                   </span>
                 </span>
               </label>
+              <div className="relative hidden aspect-[1.65] overflow-hidden rounded-2xl bg-[#e8dfd3] lg:block">
+                <Image
+                  alt={category.listings[0].imageAlt}
+                  className="object-cover"
+                  fill
+                  sizes="300px"
+                  src={assignedImage("services", "category-heroes", category.slug)}
+                />
+              </div>
             </div>
             <p aria-live="polite" className="mt-5 text-xs text-[#766b64]">
               <span className="font-semibold text-[var(--ink)]">
@@ -454,6 +463,12 @@ export default function CategoryListingPage({
               </span>{" "}
               {location === "all" ? "across India" : `in ${location}`}
             </p>
+            <Link
+              className="focus-ring mt-4 inline-flex min-h-10 items-center rounded-full bg-[var(--terracotta)] px-5 text-xs font-semibold text-white hover:bg-[#843c2b]"
+              href="#service-listings"
+            >
+              Search Listings <span aria-hidden="true" className="ml-2">↓</span>
+            </Link>
           </div>
         </section>
 
@@ -481,7 +496,7 @@ export default function CategoryListingPage({
               <FilterPanel idPrefix="desktop" {...panelProps} />
             </aside>
 
-            <section aria-label={`${category.name} listings`}>
+            <section aria-label={`${category.name} listings`} id="service-listings">
               <div className="mb-5 hidden items-center justify-between lg:flex">
                 <p className="text-xs text-[var(--muted)]">
                   Showing{" "}
@@ -510,6 +525,7 @@ export default function CategoryListingPage({
                   {filteredListings.map((listing) => (
                     <ListingCard
                       categoryName={category.shortName}
+                      categoryDescription={category.description}
                       key={listing.id}
                       listing={listing}
                     />
@@ -521,7 +537,7 @@ export default function CategoryListingPage({
                     No listings match those filters.
                   </p>
                   <p className="mt-2 text-sm text-[var(--muted)]">
-                    Try a different location or adjust your budget and rating.
+                    Try another location or adjust your budget and guest count.
                   </p>
                   <button
                     className="focus-ring mt-5 rounded-full bg-[var(--terracotta)] px-5 py-3 text-xs font-semibold text-white hover:bg-[#843c2b]"
@@ -533,10 +549,7 @@ export default function CategoryListingPage({
                 </div>
               )}
               <p className="mt-6 text-[10px] leading-5 text-[var(--muted)]">
-                Demo listings are fictional examples for design demonstration
-                only. Names, prices, ratings, locations and images do not
-                represent real businesses or current offers. Vendor profiles
-                and enquiries are not available yet.
+                Illustrative listing for website preview. Not available for actual booking. Names, prices, locations and images are fictional examples; no customer enquiries or bookings are sent.
               </p>
             </section>
           </div>
@@ -545,7 +558,7 @@ export default function CategoryListingPage({
 
       <footer className="border-t border-[var(--line)] bg-[#2e2723] text-white">
         <div className="mx-auto flex max-w-[1320px] flex-col gap-3 px-5 py-6 text-xs text-white/60 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-12">
-          <p>© 2026 EVENTORA. Discover. Compare. Celebrate.</p>
+          <p>© 2026 MOMENTA. Make Your Moments Unforgettable.</p>
           <Link className="focus-ring rounded-sm hover:text-white" href="/">
             Return to the homepage <span aria-hidden="true">→</span>
           </Link>

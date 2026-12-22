@@ -39,6 +39,13 @@ function getLoginNotice(searchParams: LoginSearchParams): AuthFormState {
     };
   }
 
+  if (searchParams.notice === "confirm-email") {
+    return {
+      tone: "info",
+      message: "Confirm your email address before applying to become a vendor.",
+    };
+  }
+
   return { tone: null, message: "" };
 }
 

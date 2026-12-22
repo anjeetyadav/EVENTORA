@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "EVENTORA | Discover. Compare. Celebrate.",
+  title: "MOMENTA | Discover. Compare. Celebrate.",
   description:
-    "Discover, compare and plan your next celebration with EVENTORA, India's event discovery marketplace.",
+    "Discover, compare and plan your next celebration with MOMENTA, India's event discovery marketplace.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

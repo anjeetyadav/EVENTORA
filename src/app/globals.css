@@ -1,13 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  --background: #faf8f4;
-  --foreground: #2f2925;
-  --ink: #322824;
-  --muted: #81766e;
-  --terracotta: #a64e38;
-  --line: #e9e3da;
-  --paper: #fffefa;
+  --background: #faf7f1;
+  --foreground: #302421;
+  --ink: #302421;
+  --muted: #7d716a;
+  --terracotta: #762d3d;
+  --line: #e9e1d8;
+  --paper: #fffdfa;
 }
 
 @theme inline {
@@ -23,6 +23,11 @@
 
 html {
   scroll-behavior: smooth;
+}
+
+section[id],
+article[id] {
+  scroll-margin-top: 7rem;
 }
 
 body {
@@ -128,6 +133,12 @@ body {
 .focus-ring:focus-visible {
   outline: 3px solid #bf795e;
   outline-offset: 3px;
+}
+
+.discovery-summary::marker,
+.discovery-summary::-webkit-details-marker {
+  content: "";
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
