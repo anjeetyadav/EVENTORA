@@ -15,6 +15,12 @@ const currency = new Intl.NumberFormat("en-IN", {
   maximumFractionDigits: 0,
 });
 
+const MARKETPLACE_CARD_IMAGE_SIZES =
+  "(max-width: 639px) calc(100vw - 2.5rem), (max-width: 1023px) calc(50vw - 2.5rem), min(437px, calc(33.333vw - 2.667rem))";
+
+const MARKETPLACE_FULL_WIDTH_IMAGE_SIZES =
+  "(max-width: 639px) calc(100vw - 2.5rem), (max-width: 1023px) calc(100vw - 4rem), min(1344px, calc(100vw - 6rem))";
+
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
     <p className="text-[10px] font-semibold tracking-[0.18em] text-[var(--terracotta)] uppercase">
@@ -72,7 +78,8 @@ function PackageCard({
             alt={item.imageAlt}
             className="object-cover"
             fill
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            loading="lazy"
+            sizes={MARKETPLACE_CARD_IMAGE_SIZES}
             src={item.image}
           />
           <span className="absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1.5 text-[9px] font-semibold tracking-[0.12em] text-[var(--ink)]">
@@ -110,7 +117,13 @@ function PackageCard({
   );
 }
 
-function CategoryCard({ item }: { item: MarketplaceLink & { price?: number; priceUnit?: string } }) {
+function CategoryCard({
+  item,
+  imageSizes = MARKETPLACE_CARD_IMAGE_SIZES,
+}: {
+  item: MarketplaceLink & { price?: number; priceUnit?: string };
+  imageSizes?: string;
+}) {
   return (
     <Link
       className="group focus-ring overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--paper)] transition hover:-translate-y-0.5 hover:shadow-[0_14px_32px_rgba(61,43,34,0.08)]"
@@ -121,7 +134,8 @@ function CategoryCard({ item }: { item: MarketplaceLink & { price?: number; pric
           alt={item.imageAlt}
           className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
           fill
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+          loading="lazy"
+          sizes={imageSizes}
           src={item.image}
         />
       </div>
@@ -178,8 +192,8 @@ export function MarketplaceCollectionPage({
               alt={collection.imageAlt}
               className="object-cover"
               fill
-              priority
-              sizes="(max-width: 1024px) 100vw, 44vw"
+              preload
+              sizes="(max-width: 639px) calc(100vw - 2.5rem), (max-width: 1023px) calc(100vw - 4rem), min(572px, calc(43.82vw - 3.725rem))"
               src={collection.image}
             />
           </div>
@@ -292,7 +306,7 @@ export function MarketplaceIndexPage({
         </div>
         {crossLink ? (
           <div className="mt-8">
-            <CategoryCard item={crossLink} />
+            <CategoryCard imageSizes={MARKETPLACE_FULL_WIDTH_IMAGE_SIZES} item={crossLink} />
           </div>
         ) : null}
       </section>
@@ -323,7 +337,14 @@ function ListingPreview({
   return (
     <Link className="focus-ring group overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--paper)]" href={listing.href}>
       <div className="relative aspect-[1.5]">
-        <Image alt={listing.imageAlt} className="object-cover transition-transform group-hover:scale-[1.03]" fill sizes="(max-width: 640px) 100vw, 33vw" src={image} />
+        <Image
+          alt={listing.imageAlt}
+          className="object-cover transition-transform group-hover:scale-[1.03]"
+          fill
+          loading="lazy"
+          sizes={MARKETPLACE_CARD_IMAGE_SIZES}
+          src={image}
+        />
         <span className="absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1.5 text-[9px] font-semibold tracking-[0.12em] text-[var(--ink)]">DEMO LISTING</span>
       </div>
       <div className="p-4">
@@ -362,12 +383,26 @@ export function MarketplaceListingDetailPage({
         </nav>
         <section aria-label="Demo portfolio images" className="mt-5 grid gap-2.5 sm:grid-cols-3">
           <div className="relative aspect-[1.4] overflow-hidden rounded-2xl sm:col-span-2 sm:row-span-2 sm:aspect-auto sm:min-h-[420px]">
-            <Image alt={listing.imageAlt} className="object-cover" fill priority sizes="(max-width: 640px) 100vw, 66vw" src={listing.detailImage} />
+            <Image
+              alt={listing.imageAlt}
+              className="object-cover"
+              fill
+              preload
+              sizes="(max-width: 639px) calc(100vw - 2.5rem), (max-width: 1023px) calc(66.667vw - 2.875rem), min(813px, calc(66.667vw - 4.208rem))"
+              src={listing.detailImage}
+            />
             <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1.5 text-[9px] font-semibold tracking-[0.12em] text-[var(--ink)]">DEMO PORTFOLIO</span>
           </div>
           {listing.gallery.map((image) => (
             <div className="relative aspect-[1.7] overflow-hidden rounded-2xl sm:aspect-auto" key={image.image}>
-              <Image alt={image.imageAlt} className="object-cover" fill sizes="(max-width: 640px) 100vw, 33vw" src={image.image} />
+              <Image
+                alt={image.imageAlt}
+                className="object-cover"
+                fill
+                loading="lazy"
+                sizes="(max-width: 639px) calc(100vw - 2.5rem), (max-width: 1023px) calc(33.333vw - 1.75rem), min(401px, calc(33.333vw - 2.417rem))"
+                src={image.image}
+              />
             </div>
           ))}
         </section>

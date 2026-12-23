@@ -553,6 +553,20 @@ function createCollection(
       : `${domain}-${seed.slug}-${index + 1}`,
   );
   const listingData = seed.names.map((name, index) => {
+    const hasWideListingImage =
+      (domain === "occasion" &&
+        seed.slug === "weddings" &&
+        index === 0) ||
+      (domain === "occasion" &&
+        seed.slug === "birthdays" &&
+        index < 2) ||
+      (domain === "experience" &&
+        seed.slug === "couple-dates" &&
+        (index === 0 || index === 2));
+    const listingImageName =
+      domain === "occasion" && seed.slug === "baby-showers" && index === 0
+        ? "little-cloud-gathering"
+        : `${index + 1}${hasWideListingImage ? "-wide" : ""}`;
     const packages = seed.packages
       ? packageNames(seed.title).map((packageName, packageIndex) => ({
           name: packageName,
@@ -578,10 +592,7 @@ function createCollection(
       categoryLabel: seed.categoryLabel,
       location: locations[index],
       description: seed.listingDescription,
-      image:
-        domain === "occasion" && seed.slug === "baby-showers" && index === 0
-          ? assignedImage("marketplace", domain, seed.slug, "listing-cards", "little-cloud-gathering")
-          : assignedImage("marketplace", domain, seed.slug, "listing-cards", `${index + 1}`),
+      image: assignedImage("marketplace", domain, seed.slug, "listing-cards", listingImageName),
       imageAlt: `${name} — illustrative category-appropriate demo listing`,
       detailImage: assignedImage("marketplace", domain, seed.slug, "listing-details", `${index + 1}-cover`),
       indexImage: assignedImage("marketplace", domain, seed.slug, "index-featured", `${index + 1}`),
@@ -606,7 +617,10 @@ function createCollection(
     slug: seed.slug,
     title: seed.title,
     description: seed.description,
-    image: assignedImage("marketplace", domain, seed.slug, "collection-hero"),
+    image:
+      domain === "occasion" && seed.slug === "weddings"
+        ? assignedImage("marketplace", domain, seed.slug, "collection-hero-wide")
+        : assignedImage("marketplace", domain, seed.slug, "collection-hero"),
     imageAlt: `${seed.title} illustrative category image`,
     indexImage: assignedImage("marketplace", domain, seed.slug, "index-category"),
     indexHref: options.indexHref,

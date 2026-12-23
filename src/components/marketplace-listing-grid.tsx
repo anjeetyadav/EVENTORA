@@ -9,6 +9,9 @@ const currency = new Intl.NumberFormat("en-IN", {
   maximumFractionDigits: 0,
 });
 
+const LISTING_CARD_IMAGE_SIZES =
+  "(max-width: 639px) calc(100vw - 2.5rem), (max-width: 1023px) calc(50vw - 2.5rem), min(437px, calc(33.333vw - 2.667rem))";
+
 function ListingCard({ listing }: { listing: MarketplaceListing }) {
   return (
     <article className="group overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--paper)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_16px_38px_rgba(61,43,34,0.1)]">
@@ -22,7 +25,8 @@ function ListingCard({ listing }: { listing: MarketplaceListing }) {
             alt={listing.imageAlt}
             className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
             fill
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            loading="lazy"
+            sizes={LISTING_CARD_IMAGE_SIZES}
             src={listing.image}
           />
           <span className="absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1.5 text-[9px] font-semibold tracking-[0.12em] text-[var(--ink)]">
