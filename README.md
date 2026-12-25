@@ -1,106 +1,330 @@
 # MOMENTA
+### Make Your Moments Unforgettable.
 
-**Make Your Moments Unforgettable.**
+MOMENTA is a Bengaluru-first celebration and experience discovery marketplace designed to help people discover ideas, explore service packages, and plan memorable occasions.
 
-MOMENTA is a Bengaluru-first celebration and experience discovery marketplace. It is being developed to help people explore ideas, discover relevant services and plan meaningful occasions—from birthdays and engagements to couple experiences, photography, trips and more.
+The platform brings celebrations, experiences, and event-related services together in one place through a structured discovery experience.
 
-> **Project status:** Public development/demo project. Listings and prices shown on the website are illustrative. MOMENTA is not currently presented as a live booking marketplace; real vendor fulfilment, confirmed bookings, payments and customer transactions are not claimed.
+**Project Status:** Under Development · Demo Listings · Not Open for Live Bookings
 
-**Live preview:** https://eventora-iota-jade.vercel.app/
+**Live Preview:** https://eventora-iota-jade.vercel.app/
 
 ---
 
-## Product overview
+## Overview
 
-MOMENTA is designed around three connected areas:
+Planning a celebration often involves searching across multiple platforms to find venues, photographers, decorators, entertainment, and experiences.
 
-- **Occasions:** Browse celebration categories such as weddings, engagements, birthdays, college fests and other events.
-- **Experiences:** Explore ideas such as couple dates, friends' outings and other activities.
-- **Services:** Discover structured photography, videography, travel and adventure-related categories.
+MOMENTA aims to simplify this discovery process by organizing celebration ideas and related services into a single marketplace experience.
 
-The product is being built as a marketplace experience rather than a blog or event magazine. Category pages lead to relevant listings and package-style detail pages.
+The platform is being developed with a focus on:
 
-## Current product work
+- Structured marketplace discovery.
+- Occasion-based and experience-based navigation.
+- Detailed service and package exploration.
+- Responsive user experience.
+- A foundation for future vendor and customer workflows.
 
-- Bengaluru-first discovery experience with a structured marketplace taxonomy.
-- 11 discovery hubs and 89 subcategories.
-- Category, collection and listing-detail experiences.
-- Illustrative listing details, package examples, location information and demo notices.
-- Email/password authentication and account-related flows.
+The initial focus is Bengaluru, with the architecture intended to support expansion into other cities.
+
+---
+
+## Product Areas
+
+MOMENTA organizes discovery into three main areas:
+
+### 1. Occasions
+
+Explore services and ideas based on the event being celebrated.
+
+Examples include:
+- Weddings
+- Engagements
+- Birthdays
+- Baby Showers
+- College Fests
+- Corporate Events
+- Other Celebrations
+
+### 2. Experiences
+
+Discover activities and experiences based on what people want to do.
+
+Examples include:
+- Couple Dates
+- Romantic Experiences
+- Friends & Outings
+- Trips & Adventures
+- Honeymoon Experiences
+- Music & Entertainment
+
+### 3. Services
+
+Explore specialist services that help bring an event or experience together.
+
+Examples include:
+- Photography & Videography
+- Event Decoration
+- Venues
+- Catering
+- Entertainment
+- Planning-related services
+
+---
+
+## Key Features
+
+### Marketplace Discovery
+- Structured discovery across 11 marketplace hubs.
+- Organized taxonomy covering 89 subcategories.
+- Dedicated occasion and experience discovery pages.
+- Category-based navigation.
+
+### Listing Exploration
+- Dedicated listing and package detail pages.
+- Image galleries and service information.
+- Illustrative package descriptions and starting prices.
+- Location and feature information.
+
+### Responsive Experience
+- Mobile-friendly and desktop layouts.
+- Optimized image delivery.
+- Responsive image sizing and loading strategies.
+- Consistent navigation across marketplace pages.
+
+### Authentication
+- Supabase-based authentication infrastructure.
+- Email and password authentication.
+- Account-related application routes.
+
+### Vendor Onboarding Foundation
 - Vendor application entry point.
-- Responsive layouts and optimized image delivery.
-- Sitemap and robots configuration for search-engine discovery.
+- Initial foundation for future service-provider workflows.
 
-Features such as instant booking, payment processing and confirmed vendor fulfilment are not currently represented as operational capabilities.
+### SEO Infrastructure
+- Sitemap generation.
+- Robots configuration.
+- Google Search Console ownership verification.
+- Public discovery-page indexing infrastructure.
 
-## Technology
+---
 
-- **Framework:** Next.js (App Router)
-- **Language:** TypeScript
-- **UI:** React and Tailwind CSS
-- **Backend services:** Supabase
-- **Deployment:** Vercel
-- **Version control:** Git and GitHub
+## Technology Stack
 
-## Repository structure
+| Category | Technologies |
+|---|---|
+| Frontend | Next.js, React |
+| Language | TypeScript |
+| Styling | Tailwind CSS |
+| Backend Services | Supabase |
+| Database | PostgreSQL through Supabase |
+| Authentication | Supabase Auth |
+| Deployment | Vercel |
+| Version Control | Git & GitHub |
 
-The application lives in the `eventora-app/` directory.
+---
+
+## Architecture Overview
+
+MOMENTA follows a modern web application architecture.
+
+```text
+                    MOMENTA
+                       |
+                       |
+                Next.js Application
+                       |
+          -----------------------------
+          |             |             |
+       Pages &       Components    Marketplace
+       Routes        & UI           Data
+          |             |             |
+          -----------------------------
+                       |
+                Supabase Services
+                       |
+              ------------------
+              |                |
+         Authentication    PostgreSQL
+                       |
+                    Vercel
+                  Deployment
+```
+
+The application uses Next.js App Router for routing and page composition, TypeScript for application development, and Supabase for backend services.
+
+---
+
+## Project Structure
+
+The main application is located inside `eventora-app/`.
 
 ```text
 EVENTORA/
-└── eventora-app/
-    ├── src/
-    │   ├── app/
-    │   ├── components/
-    │   └── data/
-    ├── public/
-    └── package.json
+│
+├── eventora-app/
+│   ├── public/
+│   │   └── images/
+│   │
+│   ├── src/
+│   │   ├── app/
+│   │   ├── components/
+│   │   ├── data/
+│   │   └── ...
+│   │
+│   ├── supabase/
+│   │   ├── migrations/
+│   │   └── tests/
+│   │
+│   ├── package.json
+│   ├── next.config.ts
+│   └── ...
+│
+└── README.md
 ```
 
-The GitHub repository and internal project directory retain the original **EVENTORA** name while the product's current public brand is **MOMENTA**.
+---
 
-## Run locally
+## Run Locally
 
-1. Clone the repository:
+### Prerequisites
 
-   ```bash
-   git clone https://github.com/anjeetyadav/EVENTORA.git
-   cd EVENTORA/eventora-app
-   ```
+- Node.js
+- npm
+- Git
+- Supabase project credentials for features that require backend connectivity
 
-2. Install dependencies:
+### 1. Clone the Repository
 
-   ```bash
-   npm install
-   ```
+```bash
+git clone https://github.com/anjeetyadav/EVENTORA.git
+```
 
-3. Configure the required Supabase environment values in a local `.env.local` file. Use your own project credentials; never commit secrets.
+### 2. Navigate to the Application
 
-4. Start the development server:
+```bash
+cd EVENTORA/eventora-app
+```
 
-   ```bash
-   npm run dev
-   ```
+### 3. Install Dependencies
 
-5. Open http://localhost:3000.
+```bash
+npm install
+```
 
-## Development checks
+### 4. Configure Environment Variables
 
-Run the available project checks from the `eventora-app/` directory:
+Create a `.env.local` file inside `eventora-app/`.
+
+Add the required Supabase environment variables using your own project credentials.
+
+Never commit `.env.local` or expose private API keys.
+
+### 5. Start the Development Server
+
+```bash
+npm run dev
+```
+
+Open:
+
+```text
+http://localhost:3000
+```
+
+---
+
+## Build & Validation
+
+Run the following commands from the `eventora-app/` directory.
+
+**Lint:**
 
 ```bash
 npm run lint
+```
+
+**Production Build:**
+
+```bash
 npm run build
 ```
 
-## Notes
+---
 
-- This repository documents an independently developed product project.
-- Sample listings, package descriptions and prices are demonstrative, not proof of real vendor partnerships or completed transactions.
-- Do not commit `.env.local`, service-role keys, access tokens or other credentials.
-- Database migrations should be reviewed and applied deliberately; running the application does not mean every migration has been deployed to production.
+## Current Development Status
+
+MOMENTA is currently under development.
+
+| Area | Status |
+|---|---|
+| Brand and website experience | Implemented |
+| Occasion discovery | Implemented |
+| Experience discovery | Implemented |
+| Category and listing pages | Implemented |
+| Listing detail pages | Implemented |
+| Responsive layouts | Implemented |
+| Image optimization | Implemented |
+| Authentication infrastructure | Implemented |
+| Vendor application entry point | Available |
+| Live vendor marketplace | Not yet operational |
+| Live bookings and payments | Not implemented |
+
+**Important:** Listings, package descriptions, and prices currently serve as illustrative demo content. They do not represent confirmed vendor partnerships, real availability, completed bookings, customer transactions, or revenue.
+
+---
+
+## Future Scope
+
+The following capabilities are part of the product roadmap:
+
+- Vendor registration and verified service-provider profiles.
+- Customer enquiries and quotation workflows.
+- Booking management.
+- Integrated payment processing.
+- Event Builder for combining services and estimating budgets.
+- AI-assisted celebration planning.
+- Expansion into additional cities.
+
+These are planned capabilities and should not be considered live features.
+
+---
+
+## Performance & Optimization
+
+Performance and usability are important parts of the development process.
+
+Recent optimization work includes:
+
+- Responsive image delivery.
+- Optimized image renditions for selected marketplace sections.
+- Lazy loading for non-hero images.
+- Prioritized loading for important hero imagery.
+- Improved mobile image transfer sizes.
+
+Selected image assets were reduced by approximately 64%, while selected mobile WebP transfers were reduced by approximately 52%.
+
+These figures apply to the specific optimized assets measured during development, not the entire website.
+
+---
 
 ## Links
 
-- **Live preview:** https://eventora-iota-jade.vercel.app/
-- **GitHub:** https://github.com/anjeetyadav/EVENTORA
+- **Live Website:** https://eventora-iota-jade.vercel.app/
+- **GitHub Repository:** https://github.com/anjeetyadav/EVENTORA
+- **Instagram:** https://www.instagram.com/our_eventora/
+
+---
+
+## About the Project
+
+MOMENTA is an independent product-development project focused on building a structured celebration and experience discovery marketplace.
+
+The project involves product planning, marketplace taxonomy design, frontend development, backend integration, responsive design, performance optimization, and deployment.
+
+The goal is to develop a scalable foundation that can eventually connect customers with relevant event and experience service providers.
+
+---
+
+### Built with curiosity, developed with purpose.
+**MOMENTA — Make Your Moments Unforgettable.**
