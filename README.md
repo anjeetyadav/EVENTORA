@@ -11,7 +11,6 @@
 <p align="center">
   <a href="https://eventora-iota-jade.vercel.app/"><strong>Explore the Live Website →</strong></a>
 </p>
----
 
 ## Website Preview
 
