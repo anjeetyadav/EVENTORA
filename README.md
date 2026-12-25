@@ -1,63 +1,102 @@
 # MOMENTA
 
-<p align="center">   \<img src="[https://readme-typing-svg.demolab.com?font=Georgia&size=28&pause=1200&color=783344&center=true&vCenter=true&width=600&lines=Make+Your+Moments+Unforgettable;Discover.+Compare.+Celebrate](https://readme-typing-svg.demolab.com?font=Georgia\&size=28\&pause=1200\&color=783344\&center=true\&vCenter=true\&width=600\&lines=Make+Your+Moments+Unforgettable;Discover.+Compare.+Celebrate)." alt="MOMENTA animated tagline" /> \</p>
-
-<p align="center">   A celebration and experience discovery platform, starting with Bengaluru.   \<br />   \<a href="[https://eventora-iota-jade.vercel.app/](https://eventora-iota-jade.vercel.app/)">\<strong>Explore Live Website →\</strong>\</a> \</p>
-
----
-
-## Website Preview
+![MOMENTA animated tagline](https://readme-typing-svg.demolab.com?font=Georgia&size=30&pause=1200&color=783344&center=true&vCenter=true&width=650&lines=Make+Your+Moments+Unforgettable;Discover.+Compare.+Celebrate)
 
 <p align="center">
-&#x20; \<img src="docs/images/homepage.png" width="90%" alt="MOMENTA homepage" />
+  A celebration and experience discovery platform, starting with Bengaluru.
 </p>
 
-|                                Explore Occasions                               |                                 Explore Experiences                                |
-| :----------------------------------------------------------------------------: | :--------------------------------------------------------------------------------: |
-| \<img src="docs/images/occasions.png" width="100%" alt="Occasion discovery" /> | \<img src="docs/images/experiences.png" width="100%" alt="Experience discovery" /> |
+<p align="center">
+  <a href="https://eventora-iota-jade.vercel.app/"><strong>Explore the Live Website →</strong></a>
+</p>
 
-|                              Discover Events                             |                                    Explore Listings                                    |
-| :----------------------------------------------------------------------: | :------------------------------------------------------------------------------------: |
-| \<img src="docs/images/events.png" width="100%" alt="Event discovery" /> | \<img src="docs/images/listings.png" width="100%" alt="Adventure activity listings" /> |
+---
 
 ## About
 
-MOMENTA brings celebration ideas, experiences and service discovery into one organized platform.
+MOMENTA is a celebration and experience discovery platform designed to bring occasions, activities and event services together in one place.
 
-- **Occasions:** Weddings, birthdays, engagements and more.
-- **Experiences:** Dining, couple activities, outings and adventures.
-- **Services:** Photography, catering, decoration and other event services.
+Whether someone is planning a birthday, exploring a couple experience, organizing a wedding or looking for event services, MOMENTA aims to make discovery simpler and more organized.
 
-## Built With
+## Explore MOMENTA
 
-`Next.js 16` · `React 19` · `TypeScript` · `Tailwind CSS` · `Supabase` · `PostgreSQL` · `Vercel`
+| Category | What you can discover |
+|---|---|
+| **Occasions** | Weddings, birthdays, engagements, baby showers and more |
+| **Experiences** | Couple dates, dining, outings, adventures and activities |
+| **Services** | Photography, videography, catering, decoration and event services |
+
+## Key Features
+
+- Occasion-based and experience-based discovery.
+- Dedicated category and subcategory pages.
+- Individual listing pages with galleries and package information.
+- Responsive layouts for desktop and mobile.
+- Authentication foundation using Supabase.
+- Vendor application interface.
+- SEO foundations with sitemap and robots configuration.
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Next.js 16 | Full-stack web framework |
+| React 19 | User interface |
+| TypeScript | Type safety |
+| Tailwind CSS | Styling and responsive layouts |
+| Supabase | Authentication and database services |
+| PostgreSQL | Relational database |
+| Vercel | Deployment and hosting |
+| Git & GitHub | Version control |
 
 ## Run Locally
 
+**1. Clone the repository**
+
 ```bash
 git clone https://github.com/anjeetyadav/EVENTORA.git
+```
+
+**2. Open the project**
+
+```bash
 cd EVENTORA
+```
+
+**3. Install dependencies**
+
+```bash
 npm install
+```
+
+**4. Start the development server**
+
+```bash
 npm run dev
 ```
 
-Open `http://localhost:3000`.
+Open `http://localhost:3000` in your browser.
 
-For backend-connected features, configure your own Supabase environment variables in `.env.local`.
+To use backend-connected features, configure your Supabase environment variables in a local `.env.local` file.
 
-## Current Status
+## Project Status
 
-The website is a development demo, not an operational booking marketplace. Listings, packages and prices are illustrative. Live vendor availability, customer bookings and online payments are not yet connected.
+MOMENTA is currently a development demo and is not yet an operational booking marketplace.
+
+- Listings, packages and prices are illustrative.
+- Live vendor availability is not connected.
+- Customer bookings and online payments are not implemented.
+- Some planned features are still under development.
 
 ## Links
 
-- [Live Website](https://eventora-iota-jade.vercel.app/)
-- [GitHub Repository](https://github.com/anjeetyadav/EVENTORA)
-- [Instagram](https://www.instagram.com/our_eventora/)
+- **Live Website:** https://eventora-iota-jade.vercel.app/
+- **GitHub:** https://github.com/anjeetyadav/EVENTORA
+- **Instagram:** https://www.instagram.com/our_eventora/
 
 ---
 
 <p align="center">
-&#x20; \<strong>MOMENTA\</strong>\<br />
-&#x20; Make Your Moments Unforgettable.
-\</p>
+  <strong>MOMENTA</strong><br>
+  Make Your Moments Unforgettable.
+</p>
