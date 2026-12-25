@@ -1,7 +1,7 @@
-# MOMENTA
+<h1 align="center">MOMENTA</h1>
 
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Georgia&size=30&pause=1200&color=783344&center=true&vCenter=true&width=700&lines=Make+Your+Moments+Unforgettable;Discover.+Compare.+Celebrate" alt="MOMENTA — Make Your Moments Unforgettable" />
+  <img src="https://readme-typing-svg.demolab.com?font=Georgia&size=30&pause=1200&color=783344&center=true&vCenter=true&width=700&lines=Make+Your+Moments+Unforgettable;Discover.+Compare.+Celebrate" alt="MOMENTA animated tagline" />
 </p>
 
 <p align="center">
@@ -11,7 +11,6 @@
 <p align="center">
   <a href="https://eventora-iota-jade.vercel.app/"><strong>Explore the Live Website →</strong></a>
 </p>
-
 ---
 
 ## Website Preview
