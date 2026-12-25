@@ -1,36 +1,106 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MOMENTA
 
-## Getting Started
+**Make Your Moments Unforgettable.**
 
-First, run the development server:
+MOMENTA is a Bengaluru-first celebration and experience discovery marketplace. It is being developed to help people explore ideas, discover relevant services and plan meaningful occasions—from birthdays and engagements to couple experiences, photography, trips and more.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+> **Project status:** Public development/demo project. Listings and prices shown on the website are illustrative. MOMENTA is not currently presented as a live booking marketplace; real vendor fulfilment, confirmed bookings, payments and customer transactions are not claimed.
+
+**Live preview:** https://eventora-iota-jade.vercel.app/
+
+---
+
+## Product overview
+
+MOMENTA is designed around three connected areas:
+
+- **Occasions:** Browse celebration categories such as weddings, engagements, birthdays, college fests and other events.
+- **Experiences:** Explore ideas such as couple dates, friends' outings and other activities.
+- **Services:** Discover structured photography, videography, travel and adventure-related categories.
+
+The product is being built as a marketplace experience rather than a blog or event magazine. Category pages lead to relevant listings and package-style detail pages.
+
+## Current product work
+
+- Bengaluru-first discovery experience with a structured marketplace taxonomy.
+- 11 discovery hubs and 89 subcategories.
+- Category, collection and listing-detail experiences.
+- Illustrative listing details, package examples, location information and demo notices.
+- Email/password authentication and account-related flows.
+- Vendor application entry point.
+- Responsive layouts and optimized image delivery.
+- Sitemap and robots configuration for search-engine discovery.
+
+Features such as instant booking, payment processing and confirmed vendor fulfilment are not currently represented as operational capabilities.
+
+## Technology
+
+- **Framework:** Next.js (App Router)
+- **Language:** TypeScript
+- **UI:** React and Tailwind CSS
+- **Backend services:** Supabase
+- **Deployment:** Vercel
+- **Version control:** Git and GitHub
+
+## Repository structure
+
+The application lives in the `eventora-app/` directory.
+
+```text
+EVENTORA/
+└── eventora-app/
+    ├── src/
+    │   ├── app/
+    │   ├── components/
+    │   └── data/
+    ├── public/
+    └── package.json
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The GitHub repository and internal project directory retain the original **EVENTORA** name while the product's current public brand is **MOMENTA**.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Run locally
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Clone the repository:
 
-## Learn More
+   ```bash
+   git clone https://github.com/anjeetyadav/EVENTORA.git
+   cd EVENTORA/eventora-app
+   ```
 
-To learn more about Next.js, take a look at the following resources:
+2. Install dependencies:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+   ```bash
+   npm install
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+3. Configure the required Supabase environment values in a local `.env.local` file. Use your own project credentials; never commit secrets.
 
-## Deploy on Vercel
+4. Start the development server:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+   ```bash
+   npm run dev
+   ```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+5. Open http://localhost:3000.
+
+## Development checks
+
+Run the available project checks from the `eventora-app/` directory:
+
+```bash
+npm run lint
+npm run build
+```
+
+## Notes
+
+- This repository documents an independently developed product project.
+- Sample listings, package descriptions and prices are demonstrative, not proof of real vendor partnerships or completed transactions.
+- Do not commit `.env.local`, service-role keys, access tokens or other credentials.
+- Database migrations should be reviewed and applied deliberately; running the application does not mean every migration has been deployed to production.
+
+## Links
+
+- **Live preview:** https://eventora-iota-jade.vercel.app/
+- **GitHub:** https://github.com/anjeetyadav/EVENTORA
