@@ -1,6 +1,8 @@
-                                                                # MOMENTA
+# MOMENTA
 
-![MOMENTA animated tagline](https://readme-typing-svg.demolab.com?font=Georgia&size=30&pause=1200&color=783344&center=true&vCenter=true&width=650&lines=Make+Your+Moments+Unforgettable;Discover.+Compare.+Celebrate)
+<p align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=Georgia&size=30&pause=1200&color=783344&center=true&vCenter=true&width=700&lines=Make+Your+Moments+Unforgettable;Discover.+Compare.+Celebrate" alt="MOMENTA — Make Your Moments Unforgettable" />
+</p>
 
 <p align="center">
   A celebration and experience discovery platform, starting with Bengaluru.
@@ -11,6 +13,31 @@
 </p>
 
 ---
+
+## Website Preview
+
+<p align="center">
+  <img src="docs/Momenta1.png" width="100%" alt="MOMENTA homepage" />
+</p>
+
+<table>
+  <tr>
+    <td width="50%">
+      <img src="docs/Momenta2.png" width="100%" alt="MOMENTA occasions" />
+    </td>
+    <td width="50%">
+      <img src="docs/Momenta3.png" width="100%" alt="MOMENTA experiences" />
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <img src="docs/Momenta4.png" width="100%" alt="MOMENTA event discovery" />
+    </td>
+    <td width="50%">
+      <img src="docs/Momenta5.png" width="100%" alt="MOMENTA service and experience listings" />
+    </td>
+  </tr>
+</table>
 
 ## About
 
@@ -91,7 +118,7 @@ MOMENTA is currently a development demo and is not yet an operational booking ma
 ## Links
 
 - **Live Website:** https://eventora-iota-jade.vercel.app/
-- **GitHub:** https://github.com/anjeetyadav/EVENTORA
+- **GitHub Repository:** https://github.com/anjeetyadav/EVENTORA
 - **Instagram:** https://www.instagram.com/our_eventora/
 
 ---
